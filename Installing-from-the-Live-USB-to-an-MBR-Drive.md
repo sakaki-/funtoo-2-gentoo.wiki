@@ -35,6 +35,8 @@ From your GNOME session on the live-USB, open a terminal, get `root`, and issue:
 <press Enter (to define partition 1)>
 <press Enter (to accept the default start location)>
 <type +2M and press Enter (to make a 2MiB sector, for BIOS boot)>
+<type t and press Enter (to change the sector type)>
+<type ef and press Enter (to set the sector type as EFI (even though MBR booting))>
 <type n and Enter (to create a new partition)>
 <press Enter (to make a primary partition)>
 <press Enter (to define partition 2)>
