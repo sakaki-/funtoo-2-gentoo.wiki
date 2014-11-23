@@ -211,9 +211,9 @@ This will take a **long** time to run, on the order of half a day, even on moder
 emerge --ask --verbose --keep-going gnome-base/gnome
 ```
 command (it will only try to re-build the failed packages).
-Also, if you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory, causing a lot of swapping).
+Also, if you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory).
 
-Deal with any configuration file clashes:
+Once the `emerge` has completed successfully, deal with any configuration file clashes:
 ```
 # dispatch-conf
 ```
@@ -225,7 +225,7 @@ Finally, if your `/etc/resolv.conf` has been cleared during the install, reset i
 
 ### Step 6: Ensure Your Kernel Settings are Correct
 
-Next, you will need to ensure your kernel has the necessary options to support the graphics drivers used on your system. You can use the kernel configuration from the live-USB image as a basis for this, if you like. Alternatively, if you are using a kernel built using the `genkernel` tool, per [these Gentoo Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7#doc_chap3), then you should have a viable basic setup.
+Next, you will need to ensure your kernel has the necessary options to support the graphics hardware on your system. You can use the kernel configuration from the live-USB image as a basis for this, if you like. Alternatively, if you are using a kernel built using the `genkernel` tool, per [these Gentoo Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7#doc_chap3), then you should have a viable basic setup.
 
 > Incidentally, if you are running with `ACCEPT_LICENSE="-* @FREE"` set in `/etc/portage/make.conf`, you'll need to ensure the following are in your `/etc/portage/package.license`:
 ```
@@ -372,6 +372,6 @@ Finally, to ensure `eix` produces sane colour output on a GNOME terminal, issue:
 # echo 'SOLARIZED=true' > /etc/eixrc/99-colour
 ```
 
-Next, see [[these notes|Keeping-Up-to-Date]] about using `eix` to keep your system up to date.
+Finally, see [[these notes|Keeping-Up-to-Date]] about using `eix` to keep your system up to date.
 
 
