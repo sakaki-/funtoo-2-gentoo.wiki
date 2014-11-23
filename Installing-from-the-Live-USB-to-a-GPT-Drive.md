@@ -12,9 +12,9 @@ We're going to assume here that you want to use GPT partitioning on your PC's ha
 
 ## Prepare your PC's Hard Drive
 
-In the following, we'll assume that your PC hard drive is on `/dev/sda` - if it is not, modify the paths given accordingly (you can check with the `lsblk` command).
+In the following, we'll assume that your PC hard drive is on `/dev/sda` (you can check with the `lsblk` command). If it is not, you will have to recompile the kernel, since it has a compiled-in command line that is used when stub-EFI booting.
 
-We will go for a simple layout here, with 3 partitions (modify as desired; however, be aware that the `root` partition *must* reside on `/dev/sda3`, if you are to use the supplied kernel (since it uses a built-in command line, with this `root` hardcoded)):
+We will go for a simple layout here, with 3 partitions (modify as desired; however, be aware that the `root` partition *must* reside on `/dev/sda3` to use the supplied kernel, again due to the hardcoded command line)):
 
 Partition | Size | Filesystem |Description
 :--- | ---: | ---: | ---:
@@ -50,8 +50,9 @@ From your GNOME session on the live-USB, open a terminal, get `root`, and issue:
 <type w and press Enter (to write the table and exit)>
 ```
 
-Next, format the partitions:
+Next, format the partitions (you will need `sys-fs/dosfstools` to format the EFI system partition):
 ```
+# emerge --ask --verbose sys-fs/dosfstools
 # mkfs.vfat -F 32 -n "EFI" /dev/sda1
 # mkswap -L "swap" /dev/sda2
 # mkfs.ext4 -L "root" /dev/sda3
@@ -93,7 +94,7 @@ Our last task is to install a copy of the kernel to the correct location. We won
 # cp /boot/{config,System.map}-3.17.3-gentoo /mnt/sdaboot/EFI/Boot/
 ```
 
-This works because most UEFI systems will run an executable at the 'magic' path `/EFI/Boot/bootx64.efi` on the main drive's EFI system partition.
+This works because most UEFI systems will boot an appropriately formatted executable at the 'magic' path `/EFI/Boot/bootx64.efi` on the main drive's EFI system partition.
 
 Lastly, `sync` filesystems, and dismount:
 ```
