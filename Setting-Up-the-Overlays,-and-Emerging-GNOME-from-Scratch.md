@@ -172,7 +172,7 @@ Available targets for the LANG variable:
   [5]   en_GB.utf8 *
   [ ]   (free form)
 ```
-(your ouput may well vary from the above, which shows a valid setup for a UK machine).
+(your output may well vary from the above, which shows a valid setup for a UK machine).
 
 If you do not have a UTF-8 locale selected, follow [these Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=6#doc_chap5) to create (if necessary) and set one now.
 
