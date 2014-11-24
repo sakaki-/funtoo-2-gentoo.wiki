@@ -11,8 +11,8 @@ To try this out, you will need:
 
 On your Linux box, issue:
 ```
-# wget -c https://github.com/sakaki-/funtoo-2-gentoo/releases/download/0.95.0/genome.img.zx
-# wget -c https://github.com/sakaki-/funtoo-2-gentoo/releases/download/0.95.0/genome.img.zx.asc
+# wget -c https://github.com/sakaki-/funtoo-2-gentoo/releases/download/0.95.0/genome.img.xz
+# wget -c https://github.com/sakaki-/funtoo-2-gentoo/releases/download/0.95.0/genome.img.xz.asc
 ```
 to fetch the compressed disk image file (978MiB) and its signature.
 
