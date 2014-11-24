@@ -14,7 +14,7 @@ We're going to assume here that you want to use GPT partitioning on your PC's ha
 
 In the following, we'll assume that your PC hard drive is on `/dev/sda` (you can check with the `lsblk` command). If it is not, you will have to recompile the kernel, since it has a compiled-in command line that is used when stub-EFI booting.
 
-We will go for a simple layout here, with 3 partitions (modify as desired; however, be aware that the `root` partition *must* reside on `/dev/sda3` to use the supplied kernel, again due to the hardcoded command line)):
+We will go for a simple layout here, with 3 partitions (modify as desired; however, be aware that the `root` partition *must* reside on `/dev/sda3` to use the supplied precompiled kernel, again due to the hardcoded command line)):
 
 Partition | Size | Filesystem |Description
 :--- | ---: | ---: | ---:
