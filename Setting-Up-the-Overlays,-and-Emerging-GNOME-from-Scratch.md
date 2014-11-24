@@ -80,6 +80,8 @@ Save, and exit `nano`. Then run the following, so `layman` picks up the new over
 
 The `funtoo-2-gentoo` overlay makes a new, custom profile available for your use. This profile provides the files `make.defaults`, `package.mask`, `package.unmask`, `package.use` and `use.mask`, containing a compendium of settings copied over from Funtoo (which itself uses a different, more modular profile system than Gentoo).
 
+> These notes have been tested using a 'base' `default/linux/amd64/13.0` installation as a starting point. As such, if you are attempting to come across from e.g., an existing `systemd` profile, you may experience some issues not mentioned here. (Of course, if you *have* managed to perform a 'crossgrade' of this type, please feel free to post information about it on this wiki, to help out others who may want to do a similar thing.)
+
 Begin by listing your currently available profiles. Issue:
 ```
 # eselect profile list
