@@ -224,9 +224,9 @@ Once it has finished (you get the message `All done!`), you are ready to actuall
 ```
 This will take a **long** time to run, on the order of half a day, even on modern machines. If you see the message `All done!`, it has completed successfully.
 
-> Note: because this is such a large `emerge`, it is possible that you will encounter some problems, particularly if using build parallelism, which can be solved with a re-try. That's why, although slightly inelegant, I have put the `emerge` above in a `bash` `for` loop. Feel free to modify if desired.
+> Again, I have used a loop for robustness. Feel free to modify if desired.
 
-> If you still have problems, and you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory, causing a lot of swapping). However, for most machines, the standard invocation above should work.
+> If you still have problems, and you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory). However, for most machines, the standard invocation above should work.
 
 Deal with any configuration file clashes:
 ```
