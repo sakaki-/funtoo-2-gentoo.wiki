@@ -309,7 +309,7 @@ Right, now we can start NetworkManager, and make sure it comes up on boot too. I
 
 Ensure your regular user is in the appropriate groups:
 ```
-# usermod -a -G lp,video,users,portage,wheel sakaki
+# usermod -a -G lp,audio,video,cdrom,usb,users,portage,wheel sakaki
 ```
 
 > If running under VirtualBox, you should also add your user to the `vboxguest` and `vboxsf` groups.
