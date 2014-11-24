@@ -60,7 +60,7 @@ Of course, to revert back to the standard OS on your machine, simply power down,
 
 ## Next Steps
 
-If you like this GNOME 3.14 / OpenRC / Gentoo system, and want to install it permanently on your PC's hard drive, you can do so easily (it takes less than 15 minutes, when booted from the USB image, as you are currently). Full instructions are provided [[here|Installing from the Live-USB to an MBR Drive]] (for a conventional, MBR setup) and [[here|Installing from the Live-USB to a GPT Drive]] (for UEFI/GPT). (Note, this is strictly optional, you can always continue run GNOME / Gentoo from the USB key, if you are just experimenting.)
+If you like this GNOME 3.14 / OpenRC / Gentoo system, and want to install it permanently on your PC's hard drive, you can do so easily (it takes less than 15 minutes, when booted from the USB image, as you are currently). Full instructions are provided [[here|Installing from the Live-USB to an MBR Drive]] (for a conventional, MBR setup) and [[here|Installing from the Live-USB to a GPT Drive]] (for UEFI/GPT). (Note, this is strictly optional, you can always continue to run GNOME / Gentoo from the USB key, if you are just experimenting.)
 
 > If you'd rather install from source, see [[these instructions|Setting Up the Overlays, and Emerging GNOME from Scratch]] instead.
 
