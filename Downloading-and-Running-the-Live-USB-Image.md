@@ -19,7 +19,7 @@ to fetch the compressed disk image file (978MiB) and its signature.
 Next, if you like, verify the image using `gpg` (this step is optional):
 ```
 # gpg --keyserver pool.sks-keyservers.net --recv-key DDE76CEA
-# gpg --verify genome.xz.img.asc genome.img.xz
+# gpg --verify genome.img.xz.asc genome.img.xz
 ```
 
 Assuming that reports 'Good signature', you can proceed.
