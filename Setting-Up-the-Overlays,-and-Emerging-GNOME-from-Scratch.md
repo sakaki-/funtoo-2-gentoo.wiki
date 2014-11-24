@@ -149,7 +149,7 @@ Once you have made the edit, save and exit `nano`.
 
 > Note: given that the GNOME `emerge` is very lengthy, you might want to consider setting up parallel building before continuing. See [this article](https://www.preney.ca/paul/archives/341) for some good pointers.
 
-Finally, ensure that you have an `/etc/portage/repos.conf` file. If you do not, follow the instructions [here](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Building_the_Gentoo_Base_System_Minus_Kernel#Final_Preparations_for_the_chroot) to set it up. The contents of the file should look as follows (with an appropriate `sync-uri` for your location, obviously):
+Next, ensure that you have an `/etc/portage/repos.conf` file. If you do not, follow the instructions [here](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Building_the_Gentoo_Base_System_Minus_Kernel#Final_Preparations_for_the_chroot) to set it up. The contents of the file should look as follows (with an appropriate `sync-uri` for your location, obviously):
 ```
 [DEFAULT]
 main-repo = gentoo
@@ -160,6 +160,21 @@ sync-type = rsync
 
 sync-uri = rsync://rsync.uk.gentoo.org/gentoo-portage
 ```
+
+Finally, check you have a UTF-8 locale selected:
+```
+# eselect locale list
+Available targets for the LANG variable:
+  [1]   C
+  [2]   POSIX
+  [3]   en_GB
+  [4]   en_GB.iso88591
+  [5]   en_GB.utf8 *
+  [ ]   (free form)
+```
+(your ouput may well vary from the above, which shows a valid setup for a UK machine).
+
+If you do not have a UTF-8 locale selected, follow [these Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=6#doc_chap5) to create (if necessary) and set one now.
 
 ### Step 4: Perform an `@world` Update
 
