@@ -42,7 +42,7 @@ The above `xzcat` to the USB key will take some time, due to the decompression (
 
 Start with your target PC powered down. Insert the USB key into a free slot on the machine, and power up. As the machine starts, enter your BIOS and set the boot order so that the USB key is checked first (otherwise, whatever OS is on your machine's hard drive will come up instead!). See [these instructions](http://www.wikihow.com/Set-Your-Computer-to-Boot-from-USB-Flash-Drive#Boot_from_the_Flash_Drive_sub) for example. The key required to enter the BIOS is system-specific (try Esc, F2, F9, F12, or as prompted during boot).
 
-> If you have a UEFI BIOS, you may need to turn compatibility ('CSM') mode on (as the image uses MBR partitioning, not GPT) and you may also need to turn off 'ultra fast boot' (if present) since this can render USB devices invisible during early startup. Remember to revert any changes when you are done, and want to boot back into the machine's native OS again (particularly if using secure boot).
+> If you have a UEFI BIOS, you will need to turn compatibility ('CSM') mode on (as the image uses a conventional MBR layout) and you may also need to turn off 'ultra fast boot' (if present) since this can render USB devices invisible during early startup. Remember to revert any changes when you are done, and want to boot back into the machine's native OS again (particularly if using secure boot).
 
 If all goes well, you should briefly see a GRUB bootloader screen, then the usual textual output as the kernel loads, mounts root and boots Gentoo. After this, the graphical GNOME login screen should appear! Click on the `demouser` tile, and type in `changeme123` (`demouser`'s initial password), and you should be running GNOME!
 
