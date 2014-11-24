@@ -170,15 +170,15 @@ Now, before going any further, it is **very important** to update your software,
 Issue:
 ```
 # emerge --sync
-# emerge --ask --verbose --deep --with-bdeps=y --newuse --update @world
+# emerge --verbose --deep --with-bdeps=y --newuse --update --pretend @world && echo 'Good to go!'
 ```
-This may take some time to complete!
+Assuming that displays `Good to go!`, issue:
+```
+# for ((i=0;i<5;i++)); do emerge --verbose --deep --with-bdeps=y --newuse --update @world && echo 'All done!' && break; done
+```
+This may take some time to complete! If you get the message `All done!`, the update has finished successfully.
 
-> Note: because this is such a large `emerge`, it is possible that you will encounter some problems, particularly if using build parallelism. If you do encounter an error, in the first instance, just try re-issuing the
-```
-# emerge --ask --verbose --deep --with-bdeps=y --newuse --update @world
-```
-command (it will only try to re-build the failed packages).
+> Note: because this is such a large `emerge`, it is possible that you will encounter some problems, particularly if using build parallelism, which can be solved with a re-try. That's why, although slightly inelegant, I have put the `emerge` above in a `bash` `for` loop. Feel free to modify if desired.
 
 Finally, deal with any configuration-file clashes:
 ```
@@ -193,29 +193,27 @@ OK, you are now ready to `emerge` GNOME! For safety, since the following may res
 ```
 Next, download all the tarballs needed by the build. Issue:
 ```
-# emerge --ask --verbose --fetchonly gnome-base/gnome
+# emerge --verbose --noreplace --keep-going --pretend  gnome-base/gnome && echo 'Good to go!'
+```
+assuming that reports `Good to go!`, issue:
+```
+# for ((i=0;i<5;i++)); do emerge --verbose --fetchonly gnome-base/gnome && echo 'All done!' && break; done
 ```
 this may take quite some time to complete, depending on your network connection.
 
-> As this will fetch a lot of packages, and it isn't unheard of (particularly on a slow connection) for a few to fail to load. If this happens to you, in the first instance, simply try re-issuing the
-```
-# emerge --ask --verbose --fetchonly gnome-base/gnome
-```
-command.
+> This will fetch a lot of packages, and it isn't unheard of (particularly on a slow connection) for a few to fail to load, an issue that can be solved with a re-try. Therefore, although a little inelegant, I have used a `bash` `for` loop in the above. Feel free to modify if desired.
 
-Once it has finished, issue:
+Once it has finished (you get the message `All done!`), you are ready to actually do the `emerge`. Issue:
 ```
-# emerge --ask --verbose --keep-going gnome-base/gnome
+# for ((i=0;i<5;i++)); do emerge --verbose --noreplace --keep-going gnome-base/gnome && echo 'All done!' && break; done
 ```
-This will take a **long** time to run, on the order of half a day, even on modern machines.
-> Note: because this is such a large `emerge`, it is possible that you will encounter some problems. The `--keep-going` flag instructs `emerge` to build as much as possible, which makes such occurrences a bit less frustrating (if you have left it to build overnight, for example). If you do encounter an error, in the first instance, just try re-issuing the
-```
-emerge --ask --verbose --keep-going gnome-base/gnome
-```
-command (it will only try to re-build the failed packages).
-Also, if you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory).
+This will take a **long** time to run, on the order of half a day, even on modern machines. If you see the message `All done!`, it has completed successfully.
 
-Once the `emerge` has completed successfully, deal with any configuration file clashes:
+> Note: because this is such a large `emerge`, it is possible that you will encounter some problems, particularly if using build parallelism, which can be solved with a re-try. That's why, although slightly inelegant, I have put the `emerge` above in a `bash` `for` loop. Feel free to modify if desired.
+
+> If you still have problems, and you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory, causing a lot of swapping). However, for most machines, the standard invocation above should work.
+
+Deal with any configuration file clashes:
 ```
 # dispatch-conf
 ```
@@ -227,7 +225,22 @@ Finally, if your `/etc/resolv.conf` has been cleared during the install, reset i
 
 ### Step 6: Ensure Your Kernel Settings are Correct
 
-Next, you will need to ensure your kernel has the necessary options to support the graphics hardware on your system. You can use the kernel configuration from the live-USB image as a basis for this, if you like. Alternatively, if you are using a kernel built using the `genkernel` tool, per [these Gentoo Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7#doc_chap3), then you should have a viable basic setup.
+Next, you will need to ensure your kernel has the necessary drivers and options to support the graphics hardware used on your system. If your current kernel already has this set up correctly, on boot-up you'll most likely see the console switch to a nice 'high-resolution' version, prior to being offered the initial (textual) login prompt. If you see this, skip directly to step 7 now.
+
+However, if you _don't_ (and are currently working on fallback 'low-res' console mode on your machine), you almost certainly need to modify your kernel configuration. GNOME will not start up unless you address this.
+
+Fortunately,  if you built your initial kernel using the `genkernel` tool, per [these Gentoo Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7#doc_chap3), the process is very easy. Simply issue:
+
+```
+# genkernel --menuconfig --no-clean all
+```
+Eventually, this will bring you to the kernel build system's `menuconfig` interface, where you can select relevant kernel options. The most important ones (for our current purposes) are those under `Device Drivers -> Graphics support -> Direct Rendering Manager` (CONFIG_DRM). Make sure you select or modularize everything relevant to your hardware. For example, on an Ultrabook with integrated Intel graphics, you would need to choose as follows:
+
+![Selecting Intel graphics options in menuconfig](https://raw.githubusercontent.com/sakaki-/resources/master/funtoo-2-gentoo/images/Setting_intel_graphics.png)
+
+As above, be sure to select any 'modesetting' options, if available.
+
+> Obviously, choose settings appropriate for your particular hardware.
 
 > Incidentally, if you are running with `ACCEPT_LICENSE="-* @FREE"` set in `/etc/portage/make.conf`, you'll need to ensure the following are in your `/etc/portage/package.license`:
 ```
@@ -235,24 +248,12 @@ sys-kernel/gentoo-sources freedist
 sys-kernel/linux-firmware freedist
 ```
 
-In any event, the most important options are those under `Device Drivers -> Graphics support -> Direct Rendering Manager` (CONFIG_DRM): make sure that the appropriate sub-option for your graphics card is selected (and ideally, that its KMS - kernel mode setting - option is enabled or modularized too). You can execute:
-```
-# zgrep CONFIG_DRM /proc/config.gz
-```
-to see your running system's kernel's DRM configuration.
-
-If you need to make changes, then (if using `genkernel`) issue:
-```
-# genkernel --menuconfig --no-clean all
-```
-and choose the desired options.
-
 It is also recommended to have up-to-date firmware on your system (so that Wi-Fi, Bluetooth etc. will work properly); to `emerge` this, issue:
 ```
-# emerge --ask --verbose sys-kernel/linux-firmware
+# emerge --ask --verbose --noreplace sys-kernel/linux-firmware
 ```
 
-Reboot once done.
+Reboot once done, and make sure you now see the switch to a high-res textual display during boot.
 
 > If you are familiar with kernel configuration, you can of course use your preferred workflow here, in place of `genkernel`. The important thing is to ensure that your system is running a kernel with the appropriate drivers available (at least as modules), prior to attempting to run GNOME for the first time.
 
@@ -269,14 +270,23 @@ First, start Bluetooth and printing services, and ensure that they come up on bo
 # rc
 ```
 
-Next, if you are runing `dhcpcd`, it is strongly recommended that you remove it, since it clashes with NetworkManager in certain situations. To do this, issue:
+Next, if you are runing `dhcpcd`, per [these notes](https://wiki.gentoo.org/wiki/NetworkManager#OpenRC) it is strongly recommended that you remove it, since it clashes with NetworkManager in certain situations. To do this, issue:
 ```
 # rc-update del dhcpcd default
 # /etc/init.d/dhcpcd stop
 # emerge --ask --verbose --depclean net-misc/dhcpcd
 ```
+and also, remove any other managed connections:
+```
+# for service in $(rc-update show default | grep 'net\.' | awk '{ print $1 }'); do rc-update del $service default; done
+```
 
-Now, start NetworkManager, and make sure it comes up on boot too. Issue:
+Lastly, due to some start-up dependencies, we need to make sure that `net.lo` provides the `net` service. Issue:
+```
+# echo 'rc_provide="net"' >> /etc/conf.d/net.lo
+```
+
+Right, now we can start NetworkManager, and make sure it comes up on boot too. Issue:
 ```
 # rc-update add NetworkManager default
 # rc
@@ -306,11 +316,13 @@ Now you can try running GNOME manually. Still as the regular user, issue:
 sakaki> startx
 ```
 
-And hopefully GNOME's login screen should come up! If so, log in as your regular user.
-> If you have any issues with the password entry, it may be due to incorrect keyboard settings in GNOME, which you haven't configured yet. Use the 'man in a circle' icon to bring up an on-screen keyboard, and enter the password for your first login using that. Once successfully logged in, you can easily [adjust the keyboard settings](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Setting_up_the_GNOME_3_Desktop#GNOME_Keyboard_Settings) within GNOME itself.
+And hopefully you should be dropped into a GNOME session, logged in as your regular user (you may need to move the mouse to unblank the screen)!
 
-If that works, restart your machine from the GNOME session (menu in top right of screen), and log in as `root` once the machine comes back up. Now you need only set the GNOME display manager, `gdm`, up to run on boot, so you will have a graphical login automatically. Issue:
+If that works, simply log out of the GNOME session (click on the menu in the top right of the screen, then click on your user name to reveal the option), and you should be dropped back to your regular user's text prompt (with a lot of X11 output!).
+
+Come back out to be `root` and set the GNOME display manager, `gdm`, up to run on boot, so you will have a graphical login automatically. Issue:
 ```
+sakaki> exit
 # nano -w /etc/conf.d/xdm
 ```
 and edit the line that defines the `DISPLAYMANGER` variable, so that it reads:
@@ -319,7 +331,7 @@ DISPLAYMANAGER="gdm"
 ```
 Save and exit `nano`.
 
-> The `DISPLAYMANAGER` should have been set automatically for you by the install, but it is best to check. 
+> Note that this should have been set _automatically_ for you by the install, but it is best to check. 
 
 Then issue:
 ```
@@ -333,7 +345,9 @@ Lastly, issue:
 ```
 # reboot
 ```
-When your machine comes back up, you should be prompted with a GNOME graphical login screen. Have fun ^-^
+When your machine comes back up, you should be prompted with a GNOME graphical login screen (if you get a blank screen, be sure to try moving the mouse / pressing some keys). Have fun ^-^
+
+> If you have any issues with the password entry on login, it may be due to incorrect keyboard settings in GNOME, which you haven't configured yet. Use the 'man in a circle' icon to bring up an on-screen keyboard, and enter the password for your first login using that. Once successfully logged in, you can easily [adjust the keyboard settings](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Setting_up_the_GNOME_3_Desktop#GNOME_Keyboard_Settings) within GNOME itself.
 
 ## Next Steps
 
@@ -374,6 +388,4 @@ Finally, to ensure `eix` produces sane colour output on a GNOME terminal, issue:
 # echo 'SOLARIZED=true' > /etc/eixrc/99-colour
 ```
 
-Finally, see [[these notes|Keeping-Up-to-Date]] about using `eix` to keep your system up to date.
-
-
+Next, see [[these notes|Keeping-Up-to-Date]] about using `eix` to keep your system up to date.
