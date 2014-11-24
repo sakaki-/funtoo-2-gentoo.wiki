@@ -52,7 +52,7 @@ If all goes well, you should briefly see a GRUB bootloader screen, then the usua
 
 ## Running GNOME
 
-Once logged in, have fun and explore GNOME! The root password is also `changeme123`. If you need a wireless network connection, click on the top-left 'power' icon and follow the prompts under "Wi-Fi". You can see all the installed applications by moving your mouse quickly into the top left "Activities" corner, and clicking on the 'nine squares' tile in the dock that then appears on the left.
+Once logged in, have fun and explore GNOME! The root password is also `changeme123`. If you need a wireless network connection, click on the top-right 'power' icon and follow the prompts under "Wi-Fi". You can see all the installed applications by moving your mouse quickly into the top left "Activities" corner, and clicking on the 'nine squares' tile in the dock that then appears on the left.
 
 Any changes you make will be saved to the USB, so they'll be there next time you boot from the USB key. The image has a full Portage tree installed, so you can `emerge` packages if you like (be sure to set an appropriate mirror if you plan to do much of this).
 
