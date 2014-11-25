@@ -54,6 +54,8 @@ If all goes well, you should briefly see a GRUB bootloader screen, then the usua
 
 Once logged in, have fun and explore GNOME! The root password is also `changeme123`. If you need a wireless network connection, click on the top-right 'power' icon and follow the prompts under "Wi-Fi". You can see all the installed applications by moving your mouse quickly into the top left "Activities" corner, and clicking on the 'nine squares' tile in the dock that then appears on the left.
 
+> The kernel configuration used for the image is based on that from the Gentoo 'minimal install iso', with additional graphics drivers enabled (and a few other small changes). In particular, to keep the image a reasonable size, not all possible Wi-Fi drivers are present, so you may find that Wi-Fi support is absent on your machine (a situation easily rectified, should you wish to install GNOME permanently, using `genkernel --menuconfig all`).
+
 Any changes you make will be saved to the USB, so they'll be there next time you boot from the USB key. The image has a full Portage tree installed, so you can `emerge` packages if you like (be sure to set an appropriate mirror if you plan to do much of this).
 
 Of course, to revert back to the standard OS on your machine, simply power down, remove the USB key, and power up again.
