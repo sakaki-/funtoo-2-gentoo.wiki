@@ -218,6 +218,8 @@ this may take quite some time to complete, depending on your network connection.
 
 > This will fetch a lot of packages, and it isn't unheard of (particularly on a slow connection) for a few to fail to load, an issue that can be solved with a re-try. Therefore, although a little inelegant, I have used a `bash` `for` loop in the above. Feel free to modify if desired.
 
+> Also, please note that at the time of writing, a number of the GNOME 3.14 tarballs are not present in many of the Gentoo mirrors; but they should be fetchable from their upstream provider, by the above command.
+
 Once it has finished (you get the message `All done!`), you are ready to actually do the `emerge`. Issue:
 ```
 # for ((i=0;i<5;i++)); do emerge --verbose --noreplace --keep-going gnome-base/gnome && echo 'All done!' && break; done
