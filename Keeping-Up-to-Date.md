@@ -20,4 +20,4 @@ to update your system.
 
 ## Other Points
 
-If you are using this overlay, be sure to check this wiki and the [Funtoo bug reporting system](https://bugs.funtoo.org/secure/Dashboard.jspa) if you experience non-obvious build errors - it is possible that changes in the `gentoo-gnome` overlay in the future may require you to install additional packages.
+If you are using this overlay, be sure to check this wiki and the [Funtoo bug reporting system](https://bugs.funtoo.org/secure/Dashboard.jspa) if you experience non-obvious build errors - it is possible that changes in the `funtoo-gnome` overlay in the future may require you to install additional packages.
