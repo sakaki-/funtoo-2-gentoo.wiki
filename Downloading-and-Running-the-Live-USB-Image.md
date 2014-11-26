@@ -69,3 +69,5 @@ If you like this GNOME 3.14 / OpenRC / Gentoo system, and want to install it per
 ## Miscellaneous Points
 
 * If you have a USB key larger than the minimum 8GB, after writing the image you can easily extend the size of the third (root) partition (using `fdisk` and `resize2fs`), so you have more space to work in. See [these instructions](http://geekpeek.net/resize-filesystem-fdisk-resize2fs/), for example.
+* To play MP4 videos in GNOME (in `Totem` and `Web`), you'll need to install the `gst-plugins-libav` package (`emerge --ask --verbose media-plugins/gst-plugins-libav`, as root).
+
