@@ -289,6 +289,7 @@ First, start Bluetooth and printing services, and ensure that they come up on bo
 
 Next, if you are runing `dhcpcd`, per [these notes](https://wiki.gentoo.org/wiki/NetworkManager#OpenRC) it is strongly recommended that you remove it, since it clashes with NetworkManager in certain situations. To do this, issue:
 ```
+# /etc/init.d/dhcpcd stop
 # rc-update del dhcpcd default
 # /etc/init.d/dhcpcd stop
 # emerge --ask --verbose --depclean net-misc/dhcpcd
