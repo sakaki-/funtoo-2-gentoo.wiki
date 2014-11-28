@@ -292,6 +292,7 @@ Next, if you are runing `dhcpcd`, per [these notes](https://wiki.gentoo.org/wiki
 # /etc/init.d/dhcpcd stop
 # rc-update del dhcpcd default
 # emerge --ask --verbose --depclean net-misc/dhcpcd
+# pkill dhcpcd
 ```
 and also, remove any other managed connections:
 ```
