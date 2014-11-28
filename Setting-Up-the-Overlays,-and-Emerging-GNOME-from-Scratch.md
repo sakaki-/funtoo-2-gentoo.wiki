@@ -195,6 +195,8 @@ This may take some time to complete! If you get the message `All done!`, the upd
 
 > Note: because this is such a large `emerge`, it is possible that you will encounter some problems, particularly if using build parallelism, which can be solved with a re-try. That's why, although slightly inelegant, I have put the `emerge` above in a `bash` `for` loop. Feel free to modify if desired.
 
+> It is possible that you may lose network connectivity during the above, due to a re-install of `net-misc/dhcpcd`. If so, simply try restarting this service (and then, if necessary, trying the `emerge` loop again).
+
 Finally, deal with any configuration-file clashes:
 ```
 # dispatch-conf
@@ -202,42 +204,23 @@ Finally, deal with any configuration-file clashes:
 
 ### Step 5: `emerge` GNOME!
 
-OK, you are now ready to `emerge` GNOME! For safety, since the following may result in a lost network connection (due to `/etc/resolv.conf` getting overwritten), begin by saving a copy of this file for future reference:
-```
-# cp /etc/resolv.conf /root/resolv.conf
-```
-Next, download all the tarballs needed by the build. Issue:
+OK, you are now ready to `emerge` GNOME! First, check that Portage thinks everything is in order - issue:
 ```
 # emerge --verbose --noreplace --keep-going --pretend  gnome-base/gnome && echo 'Good to go!'
 ```
 assuming that reports `Good to go!`, issue:
 ```
-# for ((i=0;i<5;i++)); do emerge --verbose --fetchonly gnome-base/gnome && echo 'All done!' && break; done
-```
-this may take quite some time to complete, depending on your network connection.
-
-> This will fetch a lot of packages, and it isn't unheard of (particularly on a slow connection) for a few to fail to load, an issue that can be solved with a re-try. Therefore, although a little inelegant, I have used a `bash` `for` loop in the above. Feel free to modify if desired.
-
-> Also, please note that at the time of writing, a number of the GNOME 3.14 tarballs are not present in many of the Gentoo mirrors; but they should be fetchable from their upstream provider, by the above command.
-
-Once it has finished (you get the message `All done!`), you are ready to actually do the `emerge`. Issue:
-```
 # for ((i=0;i<5;i++)); do emerge --verbose --noreplace --keep-going gnome-base/gnome && echo 'All done!' && break; done
 ```
 This will take a **long** time to run, on the order of half a day, even on modern machines. If you see the message `All done!`, it has completed successfully.
 
-> Again, I have used a loop for robustness. Feel free to modify if desired.
+> I have again used a `bash` `for` loop for robustness. Feel free to modify if desired.
 
 > If you still have problems, and you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory). However, for most machines, the standard invocation above should work.
 
 Deal with any configuration file clashes:
 ```
 # dispatch-conf
-```
-
-Finally, if your `/etc/resolv.conf` has been cleared during the install, reset it:
-```
-# cat /root/resolv.conf > /etc/resolv.conf
 ```
 
 ### Step 6: Ensure Your Kernel Settings are Correct
@@ -315,7 +298,7 @@ Ensure your regular user is in the appropriate groups:
 # usermod -a -G lp,audio,video,cdrom,usb,users,portage,wheel sakaki
 ```
 
-> If running under VirtualBox, you should also add your user to the `vboxguest` and `vboxsf` groups.
+> If running under VirtualBox, you should also `emerge -av app-emulation/virtualbox-guest-additions`, and then add your user to the `vboxguest` and `vboxsf` groups.
 
 Next, become your regular user, and then set their `~/.xinitrc` file appropriately (this is only necessary for this test run):
 ```
