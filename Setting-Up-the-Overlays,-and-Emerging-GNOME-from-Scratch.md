@@ -291,7 +291,6 @@ Next, if you are runing `dhcpcd`, per [these notes](https://wiki.gentoo.org/wiki
 ```
 # /etc/init.d/dhcpcd stop
 # rc-update del dhcpcd default
-# /etc/init.d/dhcpcd stop
 # emerge --ask --verbose --depclean net-misc/dhcpcd
 ```
 and also, remove any other managed connections:
