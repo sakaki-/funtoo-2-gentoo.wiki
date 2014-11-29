@@ -11,7 +11,7 @@ The overall process is as follows:
 
 1. If necessary, migrate to `~amd64`, and update `@world`;
 2. Set up the `layman` tool, and install the two necessary overlays using it;
-3. Select our new, custom profile;
+3. Select the new, custom profile;
 4. Modify your Portage configuration;
 5. Perform an `@world` update;
 6. `emerge` GNOME!
