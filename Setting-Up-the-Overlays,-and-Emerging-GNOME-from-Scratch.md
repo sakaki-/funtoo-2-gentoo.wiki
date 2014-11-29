@@ -1,4 +1,4 @@
-Install a GNOME 3.14 system (with OpenRC) from source, onto an existing Gentoo system!
+Install GNOME 3.14 (with OpenRC) onto an existing Gentoo system!
 
 ## Installation Procedure
 
