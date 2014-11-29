@@ -279,7 +279,7 @@ It is also recommended to have up-to-date firmware on your system (so that Wi-Fi
 
 Reboot once done, and make sure you now see the switch to a high-res textual display during boot.
 
-> If you are familiar with kernel configuration, you can of course use your preferred workflow here, in place of `genkernel`. The important thing is to ensure that your system is running a kernel with the appropriate drivers available (at least as modules), prior to attempting to run GNOME for the first time.
+> If you are familiar with the kernel build process, you can of course use your preferred workflow here, in place of `genkernel`. The important thing is to ensure that your system is running a kernel with the appropriate drivers available (at least as modules), prior to attempting to run GNOME for the first time.
 
 ### Step 8: Configure GNOME Startup
 
