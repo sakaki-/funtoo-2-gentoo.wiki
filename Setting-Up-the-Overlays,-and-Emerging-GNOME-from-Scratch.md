@@ -9,7 +9,7 @@ I'm going to assume that, having followed the vanilla [Gentoo handbook process](
 
 The overall process is as follows:
 
-1. If necessary; migrate to `~amd64`, and update `@world`;
+1. If necessary, migrate to `~amd64`, and update `@world`;
 2. Set up the `layman` tool, and install the two necessary overlays using it;
 3. Select our new, custom profile;
 4. Modify your Portage configuration;
@@ -345,7 +345,7 @@ And hopefully you should be dropped into a GNOME session, logged in as your regu
 
 If that works, simply log out of the GNOME session (click on the menu in the top right of the screen, then click on your user name to reveal the option), and you should be dropped back to your regular user's text prompt (with a lot of X11 output!).
 
-Come back out to be `root` and set the GNOME display manager, `gdm`, up to run on boot, so you will have a graphical login automatically. Issue:
+Come back out to be `root` and set the GNOME display manager, `gdm`, up to run on boot, so you will have a graphical login automatically; issue:
 ```
 sakaki> exit
 # nano -w /etc/conf.d/xdm
