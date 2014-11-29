@@ -227,6 +227,8 @@ This may take some time to complete! If you get the message `All done!`, the upd
 
 > It is possible that you may lose network connectivity during the above, due to a re-install of `net-misc/dhcpcd`. If so, simply try restarting this service (and then, if necessary, trying the `emerge` loop again).
 
+> Lastly, even if you receive (non-fatal) warnings about certain installed packages being masked, I would avoid performing any `emerge --depclean` until you have an operational system, at the end of step 9.
+
 Finally, deal with any configuration-file clashes:
 ```
 # dispatch-conf
