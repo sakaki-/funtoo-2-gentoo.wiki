@@ -39,7 +39,7 @@ Save, and exit `nano`. Then issue:
 # emerge --sync
 # emerge --verbose --deep --with-bdeps=y --newuse --update @world
 ```
-Let the process run to successful completion, and then (for safety) reboot your machine.
+Let the process run to successful completion, run `dispatch-conf` if necessary, and then (for safety) reboot your machine.
 
 > This is just a 'vanilla' migration to `~amd64`, so it should go through fine. If you have any problems, you can search for assistance on the [Gentoo forums](https://forums.gentoo.org).
 
