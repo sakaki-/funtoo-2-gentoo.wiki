@@ -9,26 +9,49 @@ I'm going to assume that, having followed the vanilla [Gentoo handbook process](
 
 The overall process is as follows:
 
-1. Set up the `layman` tool, and install the two necessary overlays using it;
-2. Select our new, custom profile;
-3. Modify your Portage configuration;
-4. Perform an `@world` update;
-5. `emerge` GNOME!
-6. Ensure you have the necessary kernel settings;
-7. Configure GNOME startup;
-8. Reboot and enjoy!
+1. If necessary; migrate to `~amd64`, and update `@world`;
+2. Set up the `layman` tool, and install the two necessary overlays using it;
+3. Select our new, custom profile;
+4. Modify your Portage configuration;
+5. Perform an `@world` update;
+6. `emerge` GNOME!
+7. Ensure you have the necessary kernel settings;
+8. Configure GNOME startup;
+9. Reboot and enjoy!
 
 Let's go!
 
-### Step 1: Set up layman, and Install the Overlays 
+### Step 1: Migrate to `~amd64`, if Necessary
 
-If you haven't already installed **layman**(8) (Gentoo's overlay tool), do so first (as root):
+If you installed Gentoo on the 'stable' branch (`amd64`, with no tilde; the [default](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=3&chap=3) if you have followed the Gentoo Handbook process), then you should migrate to `~amd64` before doing anything else (of course, if you have done this already, you can skip directly to step 2 now).
+
+To migrate, issue (as root):
+```
+# nano -w /etc/portage/make.conf
+```
+and then add the following lines to the file:
+```
+# Use the 'testing' branch
+ACCEPT_KEYWORDS="~amd64"
+```
+Save, and exit `nano`. Then issue:
+```
+# emerge --sync
+# emerge --verbose --deep --with-bdeps=y --newuse --update @world
+```
+Let the process run to successful completion, and then (for safety) reboot your machine.
+
+> This is just a 'vanilla' migration to `~amd64`, so it should go through fine. If you have any problems, you can search for assistance on the [Gentoo forums](https://forums.gentoo.org).
+
+### Step 2: Set up layman, and Install the Overlays 
+
+Next, if you haven't already installed **layman**(8) (Gentoo's overlay tool), do so now. Issue:
 ```
 # emerge --ask --verbose app-portage/layman
 # echo 'source "/var/lib/layman/make.conf"' >> /etc/portage/make.conf
 ```
 
-Next, you need to set up two custom layman entries, for the `funtoo-gnome-overlay` and `funtoo-2-gentoo` overlays. Issue:
+Then, you need to set up two custom layman entries, for the `funtoo-gnome-overlay` and `funtoo-2-gentoo` overlays. Issue:
 ```
 # nano -w /etc/layman/overlays/funtoo-gnome-gentoo.xml
 ```
@@ -76,7 +99,7 @@ Save, and exit `nano`. Then run the following, so `layman` picks up the new over
 ```
 ### 
 
-## Step 2: Select the New Custom Profile
+## Step 3: Select the New Custom Profile
 
 The `funtoo-2-gentoo` overlay makes a new, custom profile available for your use. This profile provides the files `make.defaults`, `package.mask`, `package.unmask`, `package.use` and `use.mask`, containing a compendium of settings copied over from Funtoo (which itself uses a different, more modular profile system than Gentoo).
 
@@ -109,7 +132,7 @@ Current /etc/portage/make.profile symlink:
 ```
 As its name suggests, in addition to supplying custom information related to the use of the Funtoo overlay, this profile also inherits settings (transitively) from the existing `default/linux/amd64/13.0/desktop/gnome` profile.
 
-### Step 3: Modify your Portage Configuration
+### Step 4: Modify your Portage Configuration
 
 Next, there are a few changes you will need to make to your Portage configuration files, before you are able to `emerge` GNOME.
 
@@ -126,16 +149,11 @@ and append the following lines to the file:
 ```
 save and exit `nano`.
 
-Next, you will need to make some changes to your `/etc/portage/make.conf` file. Issue
+Next, you will need to make some changes to your `/etc/portage/make.conf` file. Issue:
 ```
 # nano -w /etc/portage/make.conf
 ```
-if you are not currently on the 'testing' branch (`~amd64`), you _need_ to set this now. Ensure you have the following lines in the file:
-```
-# Use the 'testing' branch
-ACCEPT_KEYWORDS="~amd64"
-```
-Next, modify (or add if not present) the lines setting the `VIDEO_CARDS` and `INPUT_DEVICES` variables, to suit your system. For example, if your machine is a typical Ultrabook laptop (with integrated Intel HD graphics), you could specify (still in `/etc/portage/make.conf`):
+Then, modify (or add if not present) the lines setting the `VIDEO_CARDS` and `INPUT_DEVICES` variables, to suit your system. For example, if your machine is a typical Ultrabook laptop (with integrated Intel HD graphics), you could specify (still in `/etc/portage/make.conf`):
 ```
 VIDEO_CARDS="intel i915 i965"
 INPUT_DEVICES="evdev synaptics"
@@ -176,11 +194,11 @@ Available targets for the LANG variable:
 
 If you do not have a UTF-8 locale selected, follow [these Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=6#doc_chap5) to create (if necessary) and set one now.
 
-### Step 4: Perform an `@world` Update
+### Step 5: Perform an `@world` Update
 
-Now, before going any further, it is **very important** to update your software, since the profile change (and migration to `~amd64`, if you were previously using `amd64`) will have introduced significant USE flag changes, modifications to the `@system` set, etc.
+Now, before going any further, it is **very important** to update your software, since the profile change will have introduced significant USE flag changes, modifications to the `@system` set, etc.
 
-> Important: do not skip this step; if you do, the GNOME `emerge` in step 5 will probably fail.
+> Important: do not skip this step; if you do, the GNOME `emerge` in step 6 will probably fail.
 
 Issue:
 ```
@@ -202,7 +220,7 @@ Finally, deal with any configuration-file clashes:
 # dispatch-conf
 ```
 
-### Step 5: `emerge` GNOME!
+### Step 6: `emerge` GNOME!
 
 OK, you are now ready to `emerge` GNOME! First, check that Portage thinks everything is in order - issue:
 ```
@@ -223,9 +241,9 @@ Deal with any configuration file clashes:
 # dispatch-conf
 ```
 
-### Step 6: Ensure Your Kernel Settings are Correct
+### Step 7: Ensure Your Kernel Settings are Correct
 
-Next, you will need to ensure your kernel has the necessary drivers and options to support the graphics hardware used on your system. If your current kernel already has this set up correctly, on boot-up you'll most likely see the console switch to a nice 'high-resolution' version, prior to being offered the initial (textual) login prompt. If you see this, skip directly to step 7 now.
+Next, you will need to ensure your kernel has the necessary drivers and options to support the graphics hardware used on your system. If your current kernel already has this set up correctly, on boot-up you'll most likely see the console switch to a nice 'high-resolution' version, prior to being offered the initial (textual) login prompt. If you see this, skip directly to step 8 now.
 
 However, if you _don't_ (and are currently working on fallback 'low-res' console mode on your machine), you almost certainly need to modify your kernel configuration. GNOME will not start up unless you address this.
 
@@ -257,7 +275,7 @@ Reboot once done, and make sure you now see the switch to a high-res textual dis
 
 > If you are familiar with kernel configuration, you can of course use your preferred workflow here, in place of `genkernel`. The important thing is to ensure that your system is running a kernel with the appropriate drivers available (at least as modules), prior to attempting to run GNOME for the first time.
 
-### Step 7: Configure GNOME Startup
+### Step 8: Configure GNOME Startup
 
 If you have reached this point, congratulations, you are ready to try out GNOME 3.14 under OpenRC!
 
@@ -340,7 +358,7 @@ Then issue:
 ```
 to ensure that the display manager starts at boot.
 
-### Step 8: Reboot and Enjoy!
+### Step 9: Reboot and Enjoy!
 
 Lastly, issue:
 ```
