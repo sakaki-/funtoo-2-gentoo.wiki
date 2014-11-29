@@ -140,8 +140,12 @@ First, (assuming you have `ACCEPT_LICENSE="-* @FREE"` set in `/etc/portage/make.
 ```
 # nano -w /etc/portage/package.license
 ```
-and append the following lines to the file:
+and append the following lines to the file (if not already present):
 ```
+# required for kernel build
+sys-kernel/gentoo-sources freedist
+# required if not deblobbing
+sys-kernel/linux-firmware freedist
 # required by GNOME 3.14 (Funtoo)
 >=x11-themes/adwaita-icon-theme-3.12.0 CC-Sampling-Plus-1.0
 >=gnome-base/gdm-3.14.1 CC-Sampling-Plus-1.0
@@ -167,7 +171,11 @@ Once you have made the edit, save and exit `nano`.
 
 > Note: given that the GNOME `emerge` is very lengthy, you might want to consider setting up parallel building before continuing. See [this article](https://www.preney.ca/paul/archives/341) for some good pointers.
 
-Next, ensure that you have an `/etc/portage/repos.conf` file. If you do not, follow the instructions [here](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Building_the_Gentoo_Base_System_Minus_Kernel#Final_Preparations_for_the_chroot) to set it up. The contents of the file should look as follows (with an appropriate `sync-uri` for your location, obviously):
+Next, ensure that you have an `/etc/portage/repos.conf` file. If you do not, issue:
+```
+# nano -w /etc/portage/repos.conf
+```
+and place the following text in the file:
 ```
 [DEFAULT]
 main-repo = gentoo
@@ -178,6 +186,10 @@ sync-type = rsync
 
 sync-uri = rsync://rsync.uk.gentoo.org/gentoo-portage
 ```
+
+> Obviously, modify the `sync-uri` value to suit your location; it should be the same as the `SYNC` variable in your `/etc/portage/make.conf` file.
+
+Save, and exit `nano`.
 
 Finally, check you have a UTF-8 locale selected:
 ```
@@ -259,12 +271,6 @@ Eventually, this will bring you to the kernel build system's `menuconfig` interf
 As above, be sure to select any 'modesetting' options, if available.
 
 > Obviously, choose settings appropriate for your particular hardware.
-
-> Incidentally, if you are running with `ACCEPT_LICENSE="-* @FREE"` set in `/etc/portage/make.conf`, you'll need to ensure the following are in your `/etc/portage/package.license`:
-```
-sys-kernel/gentoo-sources freedist
-sys-kernel/linux-firmware freedist
-```
 
 It is also recommended to have up-to-date firmware on your system (so that Wi-Fi, Bluetooth etc. will work properly); to `emerge` this, issue:
 ```
