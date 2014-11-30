@@ -388,7 +388,13 @@ When your machine comes back up, you should be prompted with a GNOME graphical l
 
 ## Next Steps
 
-I recommend you install the `eix` tool. This not only makes it simple to review packages' USE flags, versions etc., it also enables you to synchronize your main Portage tree, and any installed overlays, with a single operation.
+You may wish to clean up your installation at this point (to remove any warnings about emerged masked packages etc.). This is optional, but to proceed, issue:
+```
+# emerge --ask --depclean
+# emerge --ask --verbose @preserved-rebuild
+```
+
+I also recommend you install the `eix` tool. This not only makes it simple to review packages' USE flags, versions etc., it also enables you to synchronize your main Portage tree, and any installed overlays, with a single operation.
 
 To install `eix`, issue:
 ```
