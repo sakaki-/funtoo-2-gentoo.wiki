@@ -390,7 +390,7 @@ When your machine comes back up, you should be prompted with a GNOME graphical l
 
 ## Next Steps
 
-You may wish to clean up your installation at this point (to remove any warnings about emerged masked packages etc.). This is optional, but to proceed, issue:
+You may wish to clean up your installation at this point (to remove any warnings about emerged masked packages etc.). This is optional, but to proceed, open a terminal within GNOME, get `root`, then issue:
 ```
 # emerge --ask --depclean
 # emerge --ask --verbose @preserved-rebuild
