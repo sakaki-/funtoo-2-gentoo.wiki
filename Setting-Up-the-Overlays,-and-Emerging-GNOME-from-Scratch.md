@@ -355,6 +355,8 @@ sakaki> startx
 
 And hopefully you should be dropped into a GNOME session, logged in as your regular user (you may need to move the mouse to unblank the screen)!
 
+> If you get presented with one or more 'Authentication Required' dialogs, just click cancel to dismiss them. 
+
 If that works, simply log out of the GNOME session (click on the menu in the top right of the screen, then click on your user name to reveal the option), and you should be dropped back to your regular user's text prompt (with a lot of X11 output!).
 
 Come back out to be `root` and set the GNOME display manager, `gdm`, up to run on boot, so you will have a graphical login automatically; issue:
