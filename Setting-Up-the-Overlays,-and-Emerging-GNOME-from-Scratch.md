@@ -388,6 +388,8 @@ When your machine comes back up, you should be prompted with a GNOME graphical l
 
 > If you have any issues with the password entry on login, it may be due to incorrect keyboard settings in GNOME, which you haven't configured yet. Use the 'man in a circle' icon to bring up an on-screen keyboard, and enter the password for your first login using that. Once successfully logged in, you can easily [adjust the keyboard settings](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Setting_up_the_GNOME_3_Desktop#GNOME_Keyboard_Settings) within GNOME itself.
 
+Note that to play MP4 videos in GNOME (in `Totem` and `Web`), you'll need to install the `gst-plugins-libav` package (`emerge --ask --verbose media-plugins/gst-plugins-libav`, as `root`)
+
 ## Next Steps
 
 You may wish to clean up your installation at this point (to remove any warnings about emerged masked packages etc.). This is optional, but to proceed, open a terminal within GNOME, get `root`, then issue:
