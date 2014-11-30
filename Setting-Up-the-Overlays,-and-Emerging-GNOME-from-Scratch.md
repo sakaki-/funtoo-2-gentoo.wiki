@@ -250,6 +250,16 @@ This will take a **long** time to run, on the order of half a day, even on moder
 
 > If you still have problems, and you **are** using build parallelism, you could try temporarily inhibiting this, using `MAKEOPTS="" EMERGE_DEFAULT_OPTS="" emerge --ask --verbose --keep-going gnome-base/gnome` instead (some packages have problems with parallel make, and it is also possible to run out of memory). However, for most machines, the standard invocation above should work.
 
+When complete, please **double-check** that you have the necessary X11 drivers emerged - it is possible for these to sometimes get dropped during the `gnome-base/gnome` emerge, yet the process still report that it has finished correctly. You should ensure you have `x11-drivers/xf86-input-evdev` (most machines), `x11-drivers/xf86-input-synaptics` (for machines with a touchpad), and the necessary video driver (e.g., `x11-drivers/xf86-video-intel`, `x11-drivers/xf86-video-nouveau`, `x11-drivers/xf86-video-virtualbox` etc., as appropriate for your system). These *should* all have been automatically emerged (to match the values you placed into `VIDEO_CARDS` and `INPUT_DEVICES` in `/etc/portage/make.conf` during step 4), but you must check, as without them, X11 (and hence GNOME) will not start up correctly.
+
+> If you do have problems, particularly with video drivers, try issuing:
+```
+# pushd /usr/src/linux
+# make modules_prepare
+# popd
+```
+and then re-emerge the missing modules explicitly.
+
 Deal with any configuration file clashes:
 ```
 # dispatch-conf
