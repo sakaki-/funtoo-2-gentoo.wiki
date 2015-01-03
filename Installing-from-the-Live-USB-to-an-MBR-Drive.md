@@ -14,7 +14,7 @@ We're going to assume here that you wish to use a conventional MBR-style approac
 
 In the following, we'll assume that your PC hard drive is on `/dev/sda` - if it is not, modify the paths given accordingly (you can check with the `lsblk` command).
 
-Per the [Gentoo Handbook](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=4#doc_chap4), we will go for a simple layout here, with 4 primary partitions (modify as desired):
+Per the [Gentoo Handbook](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Disks#Default_partitioning_scheme), we will go for a simple layout here, with 4 primary partitions (modify as desired):
 
 Partition | Size | Filesystem |Description
 :--- | ---: | ---: | ---:
