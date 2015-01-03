@@ -2,7 +2,7 @@ Install GNOME 3.14 (with OpenRC) onto an existing Gentoo system!
 
 ## Installation Procedure
 
-I'm going to assume that, having followed the vanilla [Gentoo handbook process](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1), you are currently running a stock amd64 Gentoo system, and would now like to use GNOME 3.14 under OpenRC.
+I'm going to assume that, having followed the vanilla ["Installing Gentoo" process from the Handbook](https://wiki.gentoo.org/wiki/Handbook:AMD64#Installing_Gentoo), you are currently running a stock amd64 Gentoo system, and would now like to use GNOME 3.14 under OpenRC.
 > Note - `amd64` covers Intel-based x86_64 systems too, the reference to AMD is an historical artefact.
 
 ### Process Outline
@@ -23,7 +23,7 @@ Let's go!
 
 ### Step 1: Migrate to `~amd64`, if Necessary
 
-If you installed Gentoo on the 'stable' branch (`amd64`, with no tilde; the [default](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=3&chap=3) if you have followed the Gentoo Handbook process), then you should migrate to `~amd64` before doing anything else (of course, if you have done this already, you can skip directly to step 2 now).
+If you installed Gentoo on the 'stable' branch (`amd64`, with no tilde; the [default](https://wiki.gentoo.org/wiki/Handbook:AMD64/Portage/Branches#Stable) if you have followed the Gentoo Handbook process), then you should migrate to `~amd64` before doing anything else (of course, if you have done this already, you can skip directly to step 2 now).
 
 To migrate, issue (as root):
 ```
@@ -204,7 +204,7 @@ Available targets for the LANG variable:
 ```
 (your output may well vary from the above, which shows a valid setup for a UK machine).
 
-If you do not have a UTF-8 locale selected, follow [these Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=6#doc_chap5) to create (if necessary) and set one now.
+If you do not have a UTF-8 locale selected, follow [these Handbook instructions](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Base#Configure_locales) to create (if necessary) and set one now.
 
 ### Step 5: Perform an `@world` Update
 
@@ -271,7 +271,7 @@ Next, you will need to ensure your kernel has the necessary drivers and options 
 
 However, if you _don't_ (and are currently working on fallback 'low-res' console mode on your machine), you almost certainly need to modify your kernel configuration. GNOME will not start up unless you address this.
 
-Fortunately,  if you built your initial kernel using the `genkernel` tool, per [these Gentoo Handbook instructions](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7#doc_chap3), the process is very easy. Simply issue:
+Fortunately,  if you built your initial kernel using the `genkernel` tool, per [these Gentoo Handbook instructions](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Kernel#Alternative:_Using_genkernel), the process is very easy. Simply issue:
 
 ```
 # genkernel --menuconfig --no-clean all
@@ -297,7 +297,7 @@ Reboot once done, and make sure you now see the switch to a high-res textual dis
 
 If you have reached this point, congratulations, you are ready to try out GNOME 3.14 under OpenRC!
 
-I'm going to assume that you have (in accordance with [Chapter 11](https://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=11) of the Gentoo Handbook) created at least one 'regular' user on your system. I'll use "sakaki" as that user's name in the below, obviously, substitute your own regular username.
+I'm going to assume that you have (in accordance with [Chapter 11](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Finalizing#Adding_a_user_for_daily_use) of the Gentoo Handbook) created at least one 'regular' user on your system. I'll use "sakaki" as that user's name in the below, obviously, substitute your own regular username.
 
 First, start Bluetooth and printing services, and ensure that they come up on boot too. Issue:
 ```
@@ -386,7 +386,7 @@ Lastly, issue:
 ```
 When your machine comes back up, you should be prompted with a GNOME graphical login screen (if you get a blank screen, be sure to try moving the mouse / pressing some keys). Have fun ^-^
 
-> If you have any issues with the password entry on login, it may be due to incorrect keyboard settings in GNOME, which you haven't configured yet. Use the 'man in a circle' icon to bring up an on-screen keyboard, and enter the password for your first login using that. Once successfully logged in, you can easily [adjust the keyboard settings](https://wiki.gentoo.org/wiki/EFI_Gentoo_End_to_End_Install/Setting_up_the_GNOME_3_Desktop#GNOME_Keyboard_Settings) within GNOME itself.
+> If you have any issues with the password entry on login, it may be due to incorrect keyboard settings in GNOME, which you haven't configured yet. Use the 'man in a circle' icon to bring up an on-screen keyboard, and enter the password for your first login using that. Once successfully logged in, you can easily [adjust the keyboard settings](https://wiki.gentoo.org/wiki/Sakaki's_EFI_Install_Guide/Setting_up_the_GNOME_3_Desktop#GNOME_Keyboard_Settings) within GNOME itself.
 
 Note that to play MP4 videos in GNOME (in `Totem` and `Web`), you'll need to install the `gst-plugins-libav` package (`emerge --ask --verbose media-plugins/gst-plugins-libav`, as `root`).
 
